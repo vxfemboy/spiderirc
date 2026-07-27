@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-libp2p = { version = "0.55", features = ["floodsub", "mdns", "noise", "tcp", "yamux", "kad", "macros", "tokio", "autonat", "identify", "relay"] }
+libp2p = { version = "0.56", features = ["floodsub", "mdns", "noise", "tcp", "yamux", "kad", "macros", "tokio", "autonat", "identify", "relay"] }
 tokio = { version = "1.14", features = ["full"] }
 futures = "0.3"
 serde = { version = "1.0", features = ["derive"] }
