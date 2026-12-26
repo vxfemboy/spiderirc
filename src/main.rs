@@ -285,6 +285,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     
     // Read full lines from stdin
     let mut stdin = io::BufReader::new(io::stdin()).lines();
+    let mut stdin_open = true;
     
     // Print a welcome message
     println!("P2P Chat started. Your PeerId is: {}", local_peer_id);
@@ -295,7 +296,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     // Main event loop
     loop {
         select! {
-            line = stdin.next_line() => {
+            line = stdin.next_line(), if stdin_open => {
                 if let Ok(Some(line)) = line {
                     if line.starts_with("/quit") {
                         break;
@@ -310,6 +311,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
                     
                     let json = serde_json::to_string(&chat_message)?;
                     swarm.behaviour_mut().floodsub.publish(topic.clone(), json.clone().into_bytes());
+                } else if let Ok(None) = line {
+                    stdin_open = false;
                 }
             },
             message = response_rcv.recv() => {
